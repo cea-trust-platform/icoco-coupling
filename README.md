@@ -21,3 +21,31 @@ file <code>doc/Doxyfile_icoco</code>.
 Finally this API can be wrapped in Python: an example of a SWIG wrapping can be found in the
 TRUST platform sources or in the swig subfolder for a dummy code named <code>ProblemYourCode</code>
 which interface is defined in file <code>your_code.hxx</code>.
+
+## Build
+
+Build and install the library with CMake:
+
+```sh
+cmake \
+    -B build \
+    -DCMAKE_INSTALL_PREFIX=/path/to/install/dir
+cmake --build build
+cmake --install build
+```
+
+## Use in your project
+
+In your `CMakeLists.txt`:
+
+```cmake
+find_package(ICoCoAPI REQUIRED)
+
+add_library(my_lib)
+
+target_link_libraries(
+    my_lib
+    PUBLIC
+        ICoCoAPI::icoco
+)
+```
