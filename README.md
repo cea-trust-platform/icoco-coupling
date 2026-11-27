@@ -34,6 +34,10 @@ cmake --build build
 cmake --install build
 ```
 
+Build options:
+
+- `BUILD_SHARED_LIBS`: If `ON`, build a shared version of the library (default).
+
 ## Use in your project
 
 In your `CMakeLists.txt`:

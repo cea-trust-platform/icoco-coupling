@@ -6,6 +6,8 @@ project(
     LANGUAGES CXX
 )
 
+option(BUILD_SHARED_LIBS "Build a shared version of the library" ON)
+
 include(GNUInstallDirs)
 
 add_subdirectory(src)
