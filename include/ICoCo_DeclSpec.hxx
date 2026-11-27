@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:

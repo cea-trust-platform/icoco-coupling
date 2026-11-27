@@ -1,10 +1,10 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
-// The official version can be found in the TRUST repository:
+// The official version can be found at the following URL:
 //
-//    https://sourceforge.net/projects/trust/
+//    https://github.com/cea-trust-platform/icoco-coupling
 
 #include <ICoCoExceptions.hxx>
 #include <ICoCoProblem.hxx>
@@ -145,21 +145,42 @@ namespace ICoCo
 
   ///////////////////////////////////
   //                               //
+  //      section Models       //
+  //                               //
+  ///////////////////////////////////
+
+  std::vector<std::string> Problem::getAvailableModels() const
+  {
+    throw NotImplemented("type_of_Problem_not_set", "getAvailableModels");
+  }
+
+  void Problem::setModels(const std::vector<std::string> & models)
+  {
+    throw NotImplemented("type_of_Problem_not_set", "setModels");
+  }
+
+  const std::vector<std::string> & Problem::getModels() const
+  {
+    throw NotImplemented("type_of_Problem_not_set", "getModels");
+  }
+
+  ///////////////////////////////////
+  //                               //
   //      section Restorable       //
   //                               //
   ///////////////////////////////////
 
-  void Problem::save(int label, const std::string& method) const
+  void Problem::save(int label, const std::string& method, const std::string& content)
   {
     throw NotImplemented("type_of_Problem_not_set", "save");
   }
 
-  void Problem::restore(int label, const std::string& method)
+  void Problem::restore(int label, const std::string& method, const std::string& content)
   {
     throw NotImplemented("type_of_Problem_not_set", "restore");
   }
 
-  void Problem::forget(int label, const std::string& method) const
+  void Problem::forget(int label, const std::string& method)
   {
     throw NotImplemented("type_of_Problem_not_set", "forget");
   }
@@ -200,9 +221,9 @@ namespace ICoCo
     throw NotImplemented("type_of_Problem_not_set", "getFieldTimeSemantics");
   }
 
-  std::string Problem::getFieldUnderlyingMeshName(const std::string& name) const
+  std::string Problem::getNameOfMeshSupport(const std::string& field_name) const
   {
-    throw NotImplemented("type_of_Problem_not_set", "getFieldUnderlyingMeshName");
+    throw NotImplemented("type_of_Problem_not_set", "getNameOfMeshSupport");
   }
 
   ///////////////////////////////////
@@ -211,10 +232,6 @@ namespace ICoCo
   //                               //
   ///////////////////////////////////
 
-  void Problem::getInputFieldTemplate(const std::string& name, TrioField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "getInputFieldTemplate");
-  }
 
   void Problem::getInputMEDDoubleFieldTemplate(const std::string& name, MEDDoubleField& afield) const
   {
@@ -229,11 +246,6 @@ namespace ICoCo
   void Problem::getOutputMEDDoubleField(const std::string& name, MEDDoubleField& afield) const
   {
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDDoubleField");
-  }
-
-  void Problem::updateOutputMEDDoubleField(const std::string& name, MEDDoubleField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDDoubleField");
   }
 
   void Problem::getInputMEDIntFieldTemplate(const std::string& name, MEDIntField& afield) const
@@ -251,11 +263,6 @@ namespace ICoCo
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDIntField");
   }
 
-  void Problem::updateOutputMEDIntField(const std::string& name, MEDIntField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDIntField");
-  }
-
   void Problem::getInputMEDStringFieldTemplate(const std::string& name, MEDStringField& afield) const
   {
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDStringFieldTemplate");
@@ -271,14 +278,14 @@ namespace ICoCo
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDStringField");
   }
 
-  void Problem::updateOutputMEDStringField(const std::string& name, MEDStringField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDStringField");
-  }
-
   int Problem::getMEDCouplingMajorVersion() const
   {
     throw NotImplemented("type_of_Problem_not_set", "getMEDCouplingMajorVersion");
+  }
+
+  int Problem::getMEDCouplingMinorVersion() const
+  {
+    throw NotImplemented("type_of_Problem_not_set", "getMEDCouplingMinorVersion");
   }
 
   bool Problem::isMEDCoupling64Bits() const
@@ -333,11 +340,6 @@ namespace ICoCo
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDDoubleArray");
   }
 
-  void Problem::updateOutputMEDDoubleArray(const std::string& name, MEDDoubleArray& array) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDDoubleArray");
-  }
-
   void Problem::setInputMEDIntArray(const std::string& name, const MEDIntArray& array)
   {
     throw NotImplemented("type_of_Problem_not_set", "setInputMEDIntArray");
@@ -348,11 +350,6 @@ namespace ICoCo
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDIntArray");
   }
 
-  void Problem::updateOutputMEDIntArray(const std::string& name, MEDIntArray& array) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDIntArray");
-  }
-
   void Problem::setInputMEDStringArray(const std::string& name, const MEDStringArray& array)
   {
     throw NotImplemented("type_of_Problem_not_set", "setInputMEDStringArray");
@@ -361,11 +358,6 @@ namespace ICoCo
   void Problem::getOutputMEDStringArray(const std::string& name, MEDStringArray& array) const
   {
     throw NotImplemented("type_of_Problem_not_set", "getOutputMEDStringArray");
-  }
-
-  void Problem::updateOutputMEDStringArray(const std::string& name, MEDStringArray& array) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputMEDStringArray");
   }
 
   ///////////////////////////////////
@@ -398,32 +390,6 @@ namespace ICoCo
   void Problem::getAlgebraicData(const std::string& name, AlgebraicData& data) const
   {
     throw NotImplemented("type_of_Problem_not_set", "getAlgebraicData");
-  }
-
-  void Problem::updateAlgebraicData(const std::string& name, AlgebraicData& data) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateAlgebraicData");
-  }
-
-  ///////////////////////////////////
-  //                               //
-  //    section Trio fields I/O    //
-  //                               //
-  ///////////////////////////////////
-
-  void Problem::setInputField(const std::string& name, const TrioField& afield)
-  {
-    throw NotImplemented("type_of_Problem_not_set", "setInputField");
-  }
-
-  void Problem::getOutputField(const std::string& name, TrioField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "getOutputField");
-  }
-
-  void Problem::updateOutputField(const std::string& name, TrioField& afield) const
-  {
-    throw NotImplemented("type_of_Problem_not_set", "updateOutputField");
   }
 
   ///////////////////////////////////

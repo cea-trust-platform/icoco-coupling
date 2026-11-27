@@ -1,10 +1,10 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
-// The official version can be found in the TRUST repository:
+// The official version can be found at the following URL:
 //
-//    https://sourceforge.net/projects/trust/
+//    https://github.com/cea-trust-platform/icoco-coupling
 
 #include <ICoCoExceptions.hxx>
 #include <sstream>
@@ -22,7 +22,7 @@ WrongContext::WrongContext(const std::string& aprob, const std::string& amethod,
 const char* WrongContext::what() const throw()
 {
   std::ostringstream s;
-  s << "WrongContext in Problem instance with name: '" << prob << "'" << std::endl;
+  s << "WrongContext in Problem instance (or ICoCo class) with name: '" << prob << "'" << std::endl;
   s << " in method '" << method << "' : " << precondition << std::endl;
   return strdup(s.str().c_str());
 }
@@ -39,7 +39,7 @@ WrongArgument::WrongArgument(const std::string& aprob, const std::string& ametho
 const char* WrongArgument::what() const throw()
 {
   std::ostringstream s;
-  s << "WrongArgument in Problem instance with name: '" << prob << "'" << std::endl;
+  s << "WrongArgument in Problem instance (or ICoCo class) with name: '" << prob << "'" << std::endl;
   s << " in method '" << method << "', argument '" << arg << "' : " << condition << std::endl;
   return strdup(s.str().c_str());
 }
@@ -53,7 +53,7 @@ NotImplemented::NotImplemented(const std::string& aprob, const std::string& amet
 const char* NotImplemented::what() const throw()
 {
   std::ostringstream s;
-  s << "NotImplemented in Problem instance with name: '" << prob << "'";
+  s << "NotImplemented in Problem instance (or ICoCo class) with name: '" << prob << "'";
   s << ", method '" << method << "'" << std::endl;
   return strdup(s.str().c_str());
 }

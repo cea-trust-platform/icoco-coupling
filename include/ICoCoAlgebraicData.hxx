@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 3 -- 03/2025
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:
@@ -8,6 +8,8 @@
 
 #ifndef ICoCoAlgebraicData_included
 #define ICoCoAlgebraicData_included
+
+#include <memory>
 
 namespace ICoCo
 {
@@ -22,15 +24,15 @@ namespace ICoCo
   public:
     /*! @brief Return a clone of this.
      *
-     * @return a pointer on a clone of this. The data are cloned.
+     * @return a pointer on a clone of this. The data are copied.
      */
-    virtual AlgebraicData* clone() const = 0;
+    virtual std::shared_ptr<AlgebraicData> clone() const = 0;
 
-    /*! @brief Copy the content of another object.
+    /*! @brief Copy the content (data are copied) of another object.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.    ### TODO: euh... je ne sais pas quoi mettre en type d'erreur. Les arguments de ICoCo::WrongArgument ne correspondent pas trop. ###
      * @param[in] data another AlgebraicData to be copied.
      * @return reference on this.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
     virtual AlgebraicData& copy(const AlgebraicData& data) = 0;
 
@@ -54,33 +56,33 @@ namespace ICoCo
 
     /*! @brief Return this + data.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.
      * @param[in] data another AlgebraicData.
      * @return a pointer on a new AlgebraicData.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
-    virtual AlgebraicData* operator+(const AlgebraicData& data) const = 0;
+    virtual std::shared_ptr<AlgebraicData> operator+(const AlgebraicData& data) const = 0;
 
     /*! @brief In place sum operator.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.
      * @param[in] data another AlgebraicData.
      * @return reference on this.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
     virtual AlgebraicData& operator+=(const AlgebraicData& data) = 0;
 
     /*! @brief Return this - data.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.
      * @param[in] data another AlgebraicData.
      * @return a pointer on a new AlgebraicData.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
-    virtual AlgebraicData* operator-(const AlgebraicData& data) const = 0;
+    virtual std::shared_ptr<AlgebraicData> operator-(const AlgebraicData& data) const = 0;
 
     /*! @brief In place difference operator.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.
      * @param[in] data another AlgebraicData.
      * @return reference on this.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
     virtual AlgebraicData& operator-=(const AlgebraicData& data) = 0;
 
@@ -89,20 +91,20 @@ namespace ICoCo
      * @param[in] scalar double value to use for the multiplication.
      * @return a pointer on a new AlgebraicData.
      */
-    virtual AlgebraicData* operator*(double scalar) const = 0;
+    virtual std::shared_ptr<AlgebraicData> operator*(double scalar) const = 0;
 
     /*! @brief In place multiplication with scalar.
      *
      * @param[in] scalar double value to use for the multiplication.
      * @return reference on this.
      */
-    virtual AlgebraicData& operator*=(const AlgebraicData& data) = 0;
+    virtual AlgebraicData& operator*=(double scalar) = 0;
 
     /*! @brief Return the scalar product of this with data.
      *
-     * @throw std::exception if the actual type of data is not the same as that of this.
      * @param[in] data another AlgebraicData.
      * @return value of the scalar product.
+     * @throw ICoCo::WrongArgument if the actual type of data is not the same as that of this.
      */
     virtual double dot(const AlgebraicData& data) const = 0;
 

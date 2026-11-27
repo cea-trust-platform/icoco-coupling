@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:
@@ -25,6 +25,10 @@ namespace ICoCo
    * of ICoCo::Problem. The rationale is to make the interface ICoCo::Problem free of external dependencies
    * (MEDCoupling particularly).
    *
+   * Each time a MEDCoupling::MEDCouplingFieldDouble is set to an instance of MEDDoubleField, the reference counter
+   * of the array is increased, and hence the instance of the MEDDoubleField also has ownership of the
+   * underlying MEDCoupling::MEDCouplingFieldDouble.
+   *
    * @sa the MEDCoupling documentation, notably the reference counter mechanism used to manage the lifecycle of
    * MEDCoupling objects.
    */
@@ -44,17 +48,22 @@ namespace ICoCo
      */
     MEDDoubleField(MEDCoupling::MEDCouplingFieldDouble* field);
 
-    /*! @brief Copy construcotr.
+    /*! @brief Copy constructor.
+     *
+     * @param field another MEDDoubleField instance. The previous internal MEDCoupling field reference (if any) has
+     * its counter decremented. The field being copied has its reference counter incremented.
      */
     MEDDoubleField(const MEDDoubleField& field);
 
     /*! @brief Assignement operator.
      * @param field another MEDDoubleField instance. The previous internal MEDCoupling field reference (if any) has
-     * its counter decremented.
+     * its counter decremented. The field being copied has its reference counter incremented.
      */
     MEDDoubleField& operator=(const MEDDoubleField& field);
 
     /*! @brief Destructor.
+     *
+     * The internal MEDCoupling field reference (if any) has its counter decremented.
      */
     virtual ~MEDDoubleField();
 

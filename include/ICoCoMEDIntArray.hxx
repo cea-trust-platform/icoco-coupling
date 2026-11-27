@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:
@@ -25,6 +25,10 @@ namespace ICoCo
    * of ICoCo::Problem. The rationale is to make the interface ICoCo::Problem free of external dependencies
    * (MEDCoupling particularly).
    *
+   * Each time a MEDCoupling::DataArrayInt32 is set to an instance of MEDIntArray, the reference counter
+   * of the array is increased, and hence the instance of the MEDIntArray also has ownership of the
+   * underlying MEDCoupling::DataArrayInt32.
+   *
    * @sa the MEDCoupling documentation, notably the reference counter mechanism used to manage the lifecycle of
    * MEDCoupling objects.
    */
@@ -35,23 +39,28 @@ namespace ICoCo
      */
     MEDIntArray();
 
-    /*! @brief Builds a array and assign its internal DataArrayInt32 array.
+    /*! @brief Builds an array and assign its internal DataArrayInt32 array.
      *
      * @param array MEDCoupling array instance to use. The array reference counter is incremented.
      */
     MEDIntArray(MEDCoupling::DataArrayInt32* array);
 
-    /*! @brief Copy construcotr.
+    /*! @brief Copy constructor.
+     *
+     * @param array another MEDIntArray instance. The previous internal MEDCoupling array reference (if any) has
+     * its counter decremented. The array being copied has its reference counter incremented.
      */
     MEDIntArray(const MEDIntArray& array);
 
     /*! @brief Assignement operator.
      * @param array another MEDIntArray instance. The previous internal MEDCoupling array reference (if any) has
-     * its counter decremented.
+     * its counter decremented. The array being copied has its reference counter incremented.
      */
     MEDIntArray& operator=(const MEDIntArray& array);
 
     /*! @brief Destructor.
+     *
+     * The internal MEDCoupling array reference (if any) has its counter decremented.
      */
     virtual ~MEDIntArray();
 

@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:
@@ -25,6 +25,10 @@ namespace ICoCo
    * of ICoCo::Problem. The rationale is to make the interface ICoCo::Problem free of external dependencies
    * (MEDCoupling particularly).
    *
+   * Each time a MEDCoupling::DataArrayDouble is set to an instance of MEDDoubleArray, the reference counter
+   * of the array is increased, and hence the instance of the MEDDoubleArray also has ownership of the
+   * underlying MEDCoupling::DataArrayDouble.
+   *
    * @sa the MEDCoupling documentation, notably the reference counter mechanism used to manage the lifecycle of
    * MEDCoupling objects.
    */
@@ -35,23 +39,28 @@ namespace ICoCo
      */
     MEDDoubleArray();
 
-    /*! @brief Builds a array and assign its internal DataArrayDouble array.
+    /*! @brief Builds an array and assign its internal DataArrayDouble array.
      *
      * @param array MEDCoupling array instance to use. The array reference counter is incremented.
      */
     MEDDoubleArray(MEDCoupling::DataArrayDouble* array);
 
-    /*! @brief Copy construcotr.
+    /*! @brief Copy constructor.
+     *
+     * @param array another MEDDoubleArray instance. The previous internal MEDCoupling array reference (if any) has
+     * its counter decremented. The array being copied has its reference counter incremented.
      */
     MEDDoubleArray(const MEDDoubleArray& array);
 
     /*! @brief Assignement operator.
      * @param array another MEDDoubleArray instance. The previous internal MEDCoupling array reference (if any) has
-     * its counter decremented.
+     * its counter decremented. The array being copied has its reference counter incremented.
      */
     MEDDoubleArray& operator=(const MEDDoubleArray& array);
 
     /*! @brief Destructor.
+     *
+     * The internal MEDCoupling array reference (if any) has its counter decremented.
      */
     virtual ~MEDDoubleArray();
 

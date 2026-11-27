@@ -1,5 +1,5 @@
 // ICoCo file common to several codes
-// Version 2 -- 02/2021
+// Version 3
 //
 // WARNING: this file is part of the official ICoCo API and should not be modified.
 // The official version can be found at the following URL:
@@ -25,7 +25,7 @@ class WrongContext : public std::exception
  public:
   /*! @brief Constructor.
    *
-   * @param prob problem name
+   * @param prob class or problem name
    * @param method name of the method where the exception occurred
    * @param precondition detail of the condition that wasn't met
    */
@@ -43,7 +43,7 @@ class WrongContext : public std::exception
   virtual const char* what() const throw();
 
  private:
-  std::string prob;          ///< Name of the problem in which exception occurred
+  std::string prob;          ///< Name of the class / problem in which exception occurred
   std::string method;        ///< Method in which exception occurred
   std::string precondition;  ///< Precondition which was not met by the Problem state
 };
@@ -59,7 +59,7 @@ class WrongArgument : public std::exception
  public:
   /*! @brief Constructor.
    *
-   * @param prob problem name
+   * @param prob class or problem name
    * @param method name of the method where the exception occurred
    * @param arg name of the faulty argument
    * @param condition detail of the condition that wasn't met
@@ -79,8 +79,8 @@ class WrongArgument : public std::exception
   virtual const char* what() const throw();
 
  private:
-  std::string prob;       ///< name of the problem in which exception occurred
-  std::string method;     ///< method in which exception occurred
+  std::string prob;       ///< Name of the class / problem in which exception occurred
+  std::string method;     ///< Method in which exception occurred
   std::string arg;        ///< argument for which exception occurred
   std::string condition;  ///< condition which was not met by the argument
 };
@@ -96,7 +96,7 @@ class NotImplemented : public std::exception
  public:
   /*! @brief Constructor.
    *
-   * @param prob problem name
+   * @param prob class or problem name
    * @param method name of the method where the exception occurred
    */
   NotImplemented(const std::string& prob, const std::string& method);
@@ -113,8 +113,8 @@ class NotImplemented : public std::exception
   virtual const char* what() const throw();
 
  private:
-  std::string prob;    ///< Problem in which exception occurred
-  std::string method;  ///< method in which exception occurred
+  std::string prob;       ///< Name of the class / problem in which exception occurred
+  std::string method;     ///< Method in which exception occurred
 };
 
 }  // namespace ICoCo

@@ -1,4 +1,4 @@
-# ICoCo API - Version 2 (02/2021)
+# ICoCo API - Version 3 (11/2026)
 
 **WARNING: This API should not be changed!!**
 
@@ -12,10 +12,10 @@ to derive to implement the norm. This can be only a partial implementation as so
 are not relevant to all the codes (especially the I/O methods of the API).
 
 The API rely on ICoCo::MEDDoubleField and ICoCo::MEDIntField for some of the field exchange
-methods. An implementation for those is provided by the SALOME MEDCoupling library 
+methods. An implementation for those is provided by the SALOME MEDCoupling library
 (version 9.7+)
 
-The full documentation of the API can be generated with Doxygen using the provided 
+The full documentation of the API can be generated with Doxygen using the provided
 file <code>doc/Doxyfile_icoco</code>.
 
 Finally this API can be wrapped in Python: an example of a SWIG wrapping can be found in the
