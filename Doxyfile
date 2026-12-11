@@ -5,7 +5,7 @@
 #
 PROJECT_NAME           = "ICoCo API"
 PROJECT_NUMBER         =
-OUTPUT_DIRECTORY       = doc_generated
+OUTPUT_DIRECTORY       = doc
 OUTPUT_LANGUAGE        = English
 EXTRACT_ALL            = YES
 EXTRACT_PRIVATE        = NO
@@ -47,7 +47,7 @@ QUIET                  = NO
 WARNINGS               = YES
 WARN_IF_UNDOCUMENTED   = YES
 WARN_FORMAT            = "$file:$line: $text"
-WARN_LOGFILE           = log_doxygen
+WARN_LOGFILE           = doxygen_warn.log
 #---------------------------------------------------------------------------
 # configuration options related to the input files
 #---------------------------------------------------------------------------

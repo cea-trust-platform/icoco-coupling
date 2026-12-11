@@ -36,7 +36,8 @@ cmake --install build
 
 Build options:
 
-- `BUILD_SHARED_LIBS`: If `ON`, build a shared version of the library (default).
+- `BUILD_SHARED_LIBS`: If `ON`, build a shared version of the library (default);
+- `ICoCoAPI_ENABLE_DOC`: If `ON`, build and install the Doxygen documentation. Documentation is outputted in `<build>/doc`.
 
 ## Use in your project
 
